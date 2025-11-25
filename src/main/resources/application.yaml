@@ -1,0 +1,16 @@
+spring:
+  cloud:
+    function:
+      definition: orderConsumer
+    stream:
+      bindings:
+        orderConsumer-in-0:
+          destination: order.created
+          content-type: application/json
+          group: order-consumer
+      kafka:
+        binder:
+          brokers: localhost:9092
+          auto-create-topics: true
+          consumer-properties:
+            auto.offset.reset: earliest
