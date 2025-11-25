@@ -10,7 +10,7 @@ spring:
           group: order-consumer
       kafka:
         binder:
-          brokers: localhost:9092
+          brokers: ${KAFKABROKER}
           auto-create-topics: true
           consumer-properties:
             auto.offset.reset: earliest

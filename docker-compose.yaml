@@ -24,7 +24,15 @@ services:
       - zookeeper
     networks:
       - mod3
-
+  mod3-app:
+    build: .
+    container_name: mod3-app
+    environment:
+      - KAFKABROKER=kafka:9092
+    depends_on:
+      - kafka
+    networks:
+      - mod3
 networks:
   mod3:
     driver: bridge
